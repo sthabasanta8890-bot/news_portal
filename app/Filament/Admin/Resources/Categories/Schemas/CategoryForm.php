@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Filament\Admin\Resources\Categories\Schemas;
+
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Schema;
+
+class CategoryForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextInput::make('title')
+                    ->required(),
+                TextInput::make('slug')
+                    ->required(),
+                TextInput::make('meta_title')
+                    ->default(null),
+                TextInput::make('meta_key')
+                    ->default(null),
+                Textarea::make('meta_description')
+                    ->default(null)
+                    ->columnSpanFull(),
+            ]);
+    }
+}
